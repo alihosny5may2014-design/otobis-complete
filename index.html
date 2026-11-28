@@ -177,3 +177,292 @@
         letterLabel: "Letter:",
         sec: "s",
         btnStop: "Otobis Complete! 🛑",
+Use code with caution.
+resTitle: "Round Result 🏆",
+you: "You:",
+rival: "Rival:",
+btnPlayAgain: "Play Again 🔄",
+btnHome: "Main Menu",
+waitAnswers: "⏳ Waiting for rival's answers...",
+alertSupabase: "Please add your Supabase URL and Key in the code first!",
+alertCode: "Enter a 4-letter room code",
+cats: { boy: "Boy", girl: "Girl", animal: "Animal", plant: "Plant", object: "Object", country: "Country" },
+emojis: { boy: "👦", girl: "👧", animal: "🦁", plant: "🌿", object: "📦", country: "🌍" },
+placeholders: { boy: "Boy name...", girl: "Girl name...", animal: "Animal...", plant: "Plant...", object: "Thing/Object...", country: "Country..." }
+}
+};
+const BOT_DB = {
+ar: {
+"أ": { boy: "أحمد", girl: "أمل", animal: "أسد", plant: "أناناس", object: "إبرة", country: "ألمانيا" },
+"ب": { boy: "باسم", girl: "بسمة", animal: "بطة", plant: "برتقال", object: "باب", country: "بلجيكا" },
+"ت": { boy: "تامر", girl: "تهاني", animal: "تمساح", plant: "تفاح", object: "تلفزيون", country: "تونس" },
+"ج": { boy: "جمال", girl: "جميلة", animal: "جمل", plant: "جوافة", object: "جرس", country: "الجزائر" },
+"ح": { boy: "حسن", girl: "حنان", animal: "حصان", plant: "حمص", object: "حقيبة", country: "حلب" },
+"د": { boy: "داود", girl: "داليا", animal: "دب", plant: "ذرة", object: "درج", country: "الدنمارك" },
+"ر": { boy: "رامي", girl: "رنا", animal: "رنّة", plant: "رمان", object: "راديو", country: "روسيا" },
+"س": { boy: "سامي", girl: "سارة", animal: "سمكة", plant: "سبانخ", object: "ساعة", country: "سوريا" },
+"ش": { boy: "شادي", girl: "شهد", animal: "شبل", plant: "شاي", object: "شباك", country: "الشيشان" },
+"ع": { boy: "عمر", girl: "علا", animal: "عصفور", plant: "عنب", object: "عجلة", country: "العراق" },
+"ف": { boy: "فارس", girl: "فاطمة", animal: "فيل", plant: "فراولة", object: "فانوس", country: "فرنسا" },
+"ق": { boy: "قاسم", girl: "قمر", animal: "قرد", plant: "قمح", object: "قلم", country: "قطر" },
+"ك": { boy: "كريم", girl: "كارمن", animal: "كلب", plant: "كمثرى", object: "كرسي", country: "كندا" },
+"ل": { boy: "لؤي", girl: "ليلى", animal: "لبؤة", plant: "ليمون", object: "لمبة", country: "لبنان" },
+"م": { boy: "محمد", girl: "مريم", animal: "ماعز", plant: "موز", object: "مفتاح", country: "مصر" },
+"ن": { boy: "ناصر", girl: "نور", animal: "نمر", plant: "نعناع", object: "نظارة", country: "النرويج" },
+"هـ": { boy: "هاني", girl: "هند", animal: "هدهد", plant: "هيل", object: "هاتف", country: "الهند" },
+"و": { boy: "وليد", girl: "وفاء", animal: "وحيد القرن", plant: "ورد", object: "ورقة", country: "واشنطن" },
+"ي": { boy: "يوسف", girl: "ياسمين", animal: "يمامة", plant: "يوسفي", object: "يخت", country: "اليمن" }
+},
+en: {
+"A": { boy: "Adam", girl: "Alice", animal: "Alligator", plant: "Apple", object: "Anchor", country: "Australia" },
+"B": { boy: "Ben", girl: "Bella", animal: "Bear", plant: "Banana", object: "Book", country: "Brazil" },
+"C": { boy: "Chris", girl: "Chloe", animal: "Cat", plant: "Carrot", object: "Chair", country: "Canada" },
+"D": { boy: "David", girl: "Diana", animal: "Dog", plant: "Daisy", object: "Desk", country: "Denmark" },
+"E": { boy: "Ethan", girl: "Emma", animal: "Elephant", plant: "Eggplant", object: "Eraser", country: "Egypt" },
+"F": { boy: "Frank", girl: "Fiona", animal: "Fox", plant: "Fern", object: "Fork", country: "France" },
+"G": { boy: "George", girl: "Grace", animal: "Giraffe", plant: "Grape", object: "Guitar", country: "Germany" },
+"H": { boy: "Henry", girl: "Hannah", animal: "Horse", plant: "Hibiscus", object: "Hammer", country: "Hungary" },
+"J": { boy: "Jack", girl: "Julia", animal: "Jaguar", plant: "Jasmine", object: "Jacket", country: "Japan" },
+"K": { boy: "Kevin", girl: "Kate", animal: "Kangaroo", plant: "Kiwi", object: "Key", country: "Kenya" },
+"L": { boy: "Liam", girl: "Lucy", animal: "Lion", plant: "Lemon", object: "Lamp", country: "Lebanon" },
+"M": { boy: "Mark", girl: "Mia", animal: "Monkey", plant: "Mango", object: "Mirror", country: "Mexico" },
+"N": { boy: "Noah", girl: "Nora", animal: "Nightingale", plant: "Nettle", object: "Notebook", country: "Norway" },
+"P": { boy: "Paul", girl: "Paula", animal: "Penguin", plant: "Peach", object: "Pen", country: "Portugal" },
+"R": { boy: "Ryan", girl: "Rachel", animal: "Rabbit", plant: "Rose", object: "Radio", country: "Russia" },
+"S": { boy: "Sam", girl: "Sophia", animal: "Shark", plant: "Strawberry", object: "Spoon", country: "Spain" },
+"T": { boy: "Tom", girl: "Tina", animal: "Tiger", plant: "Tomato", object: "Table", country: "Turkey" }
+}
+};
+const CAT_KEYS = ["boy", "girl", "animal", "plant", "object", "country"];
+let lang = "ar";
+let isOnline = false;
+let isHost = false;
+let roomChannel = null;
+let roomCode = "";
+let currentLetter = "أ";
+let timeLeft = 60;
+let timerInterval = null;
+let totalScore = 0;
+let myAnswers = {};
+let rivalAnswers = null;
+try {
+totalScore = Number(localStorage.getItem("otobis_score") || 0);
+document.getElementById("total-score").textContent = totalScore;
+const savedLang = localStorage.getItem("otobis_lang");
+if (savedLang === "en" || savedLang === "ar") lang = savedLang;
+} catch (e) {}
+function setLanguage(newLang) {
+lang = newLang;
+try { localStorage.setItem("otobis_lang", lang); } catch (e) {}
+const t = UI_TEXT[lang];
+document.documentElement.lang = lang;
+document.documentElement.dir = t.dir;
+document.getElementById("btn-lang-ar").classList.toggle("selected", lang === "ar");
+document.getElementById("btn-lang-en").classList.toggle("selected", lang === "en");
+document.getElementById("t-title").textContent = t.title;
+document.getElementById("t-subtitle").textContent = t.subtitle;
+document.getElementById("t-score-label").textContent = t.scoreLabel;
+document.getElementById("t-btn-online").textContent = t.btnOnline;
+document.getElementById("t-btn-solo").textContent = t.btnSolo;
+document.getElementById("t-lobby-title").textContent = t.lobbyTitle;
+document.getElementById("t-create-title").textContent = t.createTitle;
+document.getElementById("t-btn-create").textContent = t.btnCreate;
+document.getElementById("t-join-title").textContent = t.joinTitle;
+document.getElementById("t-btn-join").textContent = t.btnJoin;
+document.getElementById("t-btn-back").textContent = t.btnBack;
+document.getElementById("t-room-title").textContent = t.roomTitle;
+document.getElementById("t-share-code").textContent = t.shareCode;
+document.getElementById("btn-start-online").textContent = t.btnStartOnline;
+document.getElementById("t-btn-leave").textContent = t.btnLeave;
+document.getElementById("t-letter-label").textContent = t.letterLabel;
+document.getElementById("t-sec").textContent = t.sec;
+document.getElementById("t-btn-stop").textContent = t.btnStop;
+document.getElementById("t-res-title").textContent = t.resTitle;
+document.getElementById("t-you").textContent = t.you;
+document.getElementById("t-rival").textContent = t.rival;
+document.getElementById("btn-play-again").textContent = t.btnPlayAgain;
+document.getElementById("t-btn-home").textContent = t.btnHome;
+CAT_KEYS.forEach(k => {
+document.getElementById("lbl-" + k).textContent = ${t.emojis[k]} ${t.cats[k]};
+document.getElementById("in-" + k).placeholder = t.placeholders[k];
+});
+}
+setLanguage(lang);
+function normalize(str) {
+let clean = (str || "").trim().toLowerCase();
+if (lang === "ar") {
+clean = clean.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/ـ/g, "");
+}
+return clean;
+}
+function showScreen(id) {
+document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+// --- SOLO MODE ---
+function startSoloRound() {
+isOnline = false;
+const letters = Object.keys(BOT_DB[lang]);
+const letter = letters[Math.floor(Math.random() * letters.length)];
+beginGameplay(letter);
+}
+// --- ONLINE MULTIPLAYER ---
+function openOnlineLobby() {
+if (!sb || SUPABASE_URL.includes("YOUR_SUPABASE")) {
+alert(UI_TEXT[lang].alertSupabase);
+return;
+}
+showScreen("screen-lobby");
+}
+function generateCode() {
+const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+let code = "";
+for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+return code;
+}
+function createRoom() {
+isOnline = true;
+isHost = true;
+roomCode = generateCode();
+connectToRoom(roomCode);
+}
+function joinRoom() {
+const code = document.getElementById("join-code-input").value.trim().toUpperCase();
+if (code.length < 4) return alert(UI_TEXT[lang].alertCode);
+isOnline = true;
+isHost = false;
+roomCode = code;
+connectToRoom(roomCode);
+}
+function connectToRoom(code) {
+const t = UI_TEXT[lang];
+document.getElementById("display-room-code").textContent = code;
+document.getElementById("room-status").textContent = isHost ? t.waitFriend : t.waitHost;
+document.getElementById("btn-start-online").style.display = "none";
+showScreen("screen-room");
+if (roomChannel) sb.removeChannel(roomChannel);
+roomChannel = sb.channel("otobis_" + code, { config: { broadcast: { self: false } } });
+roomChannel
+.on("broadcast", { event: "player_joined" }, () => {
+if (isHost) {
+document.getElementById("room-status").textContent = UI_TEXT[lang].friendJoined;
+document.getElementById("btn-start-online").style.display = "block";
+roomChannel.send({ type: "broadcast", event: "host_ready", payload: { lang } });
+}
+})
+.on("broadcast", { event: "host_ready" }, ({ payload }) => {
+if (payload && payload.lang) setLanguage(payload.lang);
+document.getElementById("room-status").textContent = UI_TEXT[lang].connectedHost;
+})
+.on("broadcast", { event: "start_round" }, ({ payload }) => {
+if (payload.lang) setLanguage(payload.lang);
+beginGameplay(payload.letter);
+})
+.on("broadcast", { event: "stop_round" }, ({ payload }) => {
+rivalAnswers = payload.answers;
+collectMyAnswers();
+roomChannel.send({ type: "broadcast", event: "submit_answers", payload: { answers: myAnswers } });
+calculateAndShowResults(rivalAnswers);
+})
+.on("broadcast", { event: "submit_answers" }, ({ payload }) => {
+rivalAnswers = payload.answers;
+calculateAndShowResults(rivalAnswers);
+})
+.subscribe((status) => {
+if (status === "SUBSCRIBED" && !isHost) {
+roomChannel.send({ type: "broadcast", event: "player_joined", payload: {} });
+}
+});
+}
+function hostStartMatch() {
+const letters = Object.keys(BOT_DB[lang]);
+const letter = letters[Math.floor(Math.random() * letters.length)];
+roomChannel.send({ type: "broadcast", event: "start_round", payload: { letter, lang } });
+beginGameplay(letter);
+}
+function leaveRoom() {
+clearInterval(timerInterval);
+if (roomChannel && sb) sb.removeChannel(roomChannel);
+roomChannel = null;
+isOnline = false;
+showScreen("screen-menu");
+}
+// --- GAMEPLAY ---
+function beginGameplay(letter) {
+currentLetter = letter;
+rivalAnswers = null;
+document.getElementById("current-letter").textContent = currentLetter;
+CAT_KEYS.forEach(k => document.getElementById("in-" + k).value = "");
+timeLeft = 60;
+document.getElementById("timer").textContent = timeLeft;
+showScreen("screen-game");
+clearInterval(timerInterval);
+timerInterval = setInterval(() => {
+timeLeft--;
+document.getElementById("timer").textContent = timeLeft;
+if (timeLeft <= 0) triggerStopRound();
+}, 1000);
+}
+function collectMyAnswers() {
+myAnswers = {};
+CAT_KEYS.forEach(k => {
+myAnswers[k] = document.getElementById("in-" + k).value.trim();
+});
+}
+function triggerStopRound() {
+clearInterval(timerInterval);
+collectMyAnswers();
+if (!isOnline) {
+calculateAndShowResults(BOT_DB[lang][currentLetter]);
+} else {
+roomChannel.send({ type: "broadcast", event: "stop_round", payload: { answers: myAnswers } });
+document.getElementById("answers-breakdown").innerHTML = <p>${UI_TEXT[lang].waitAnswers}</p>;
+showScreen("screen-result");
+}
+}
+function calculateAndShowResults(opponentAnswers) {
+clearInterval(timerInterval);
+const t = UI_TEXT[lang];
+const normLetter = normalize(currentLetter);
+let youPoints = 0;
+let rivalPoints = 0;
+let allFilled = true;
+const breakdownEl = document.getElementById("answers-breakdown");
+breakdownEl.innerHTML = "";
+CAT_KEYS.forEach(k => {
+const rawYou = myAnswers[k] || "";
+const rawRival = opponentAnswers[k] || "";
+const normYou = normalize(rawYou);
+const normRival = normalize(rawRival);
+const validYou = normYou.length >= 2 && normYou.startsWith(normLetter);
+const validRival = normRival.length >= 2 && normRival.startsWith(normLetter);
+if (!validYou) allFilled = false;
+let ptsYou = 0;
+let ptsRival = 0;
+if (validYou && validRival && normYou === normRival) {
+ptsYou = 5;
+ptsRival = 5;
+} else {
+if (validYou) ptsYou = 10;
+if (validRival) ptsRival = 10;
+}
+youPoints += ptsYou;
+rivalPoints += ptsRival;
+breakdownEl.innerHTML += <div class="row"> <span><strong>${t.cats[k]}:</strong> ${rawYou || "❌"} (+${ptsYou})</span> <span>${isOnline ? "👤" : "🤖"} ${rawRival || "❌"} (+${ptsRival})</span> </div>;
+});
+if (allFilled && timeLeft > 0) youPoints += 20;
+totalScore += youPoints;
+try { localStorage.setItem("otobis_score", totalScore); } catch (e) {}
+document.getElementById("total-score").textContent = totalScore;
+document.getElementById("round-you").textContent = youPoints;
+document.getElementById("round-rival").textContent = rivalPoints;
+const playAgainBtn = document.getElementById("btn-play-again");
+playAgainBtn.style.display = (isOnline && !isHost) ? "none" : "block";
+showScreen("screen-result");
+}
+function handlePlayAgain() {
+if (!isOnline) startSoloRound();
+else if (isHost) hostStartMatch();
+}
+
+
