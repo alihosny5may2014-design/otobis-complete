@@ -1,2 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أوتوبيس كومبليت - Otobis Complete</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Main Menu -->
+    <section id="screen-menu" class="screen active">
+      <h1>🚌 أوتوبيس كومبليت</h1>
+      <p>اكتب كلمة تبدأ بالحرف المختار في كل خانة قبل انتهاء الوقت!</p>
+      <div class="score-badge">نقاطك الكلية: <span id="total-score">0</span> ★</div>
+      <button id="btn-start" class="btn primary">ابدأ اللعب ضد الكمبيوتر 🤖</button>
+    </section>
 
-
+    <!-- Game Screen -->
+    <section id="screen-game" class="screen">
+      <div class="top-bar">
+        <div class="letter-box">الحرف: <span id="current-letter">أ</span></div>
+        <div class="timer-box">⏱ <span id="timer">60</span>ث</div>
+      </div>
+
+      <form id="game-form" class="cards-grid">
+        <div class="card">
+          <label>👦 ولد</label>
+          <input type="text" id="in-boy" placeholder="اسم ولد..." autocomplete="off" />
+        </div>
+        <div class="card">
+          <label>👧 بنت</label>
+          <input type="text" id="in-girl" placeholder="اسم بنت..." autocomplete="off" />
+        </div>
+        <div class="card">
+          <label>🦁 حيوان</label>
+          <input type="text" id="in-animal" placeholder="اسم حيوان..." autocomplete="off" />
+        </div>
+        <div class="card">
+          <label>🌿 نبات</label>
+          <input type="text" id="in-plant" placeholder="اسم نبات..." autocomplete="off" />
+        </div>
+        <div class="card">
+          <label>📦 جماد</label>
+          <input type="text" id="in-object" placeholder="اسم جماد..." autocomplete="off" />
+        </div>
+        <div class="card">
+          <label>🌍 بلد</label>
+          <input type="text" id="in-country" placeholder="اسم بلد..." autocomplete="off" />
+        </div>
+      </form>
+
+      <button id="btn-finish" class="btn success">أوتوبيس كومبليت! 🛑</button>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="screen">
+      <h2>نتيجة الجولة 🏆</h2>
+      <div class="result-summary">
+        <div>أنت: <strong id="round-you">0</strong></div>
+        <div>الكمبيوتر: <strong id="round-bot">0</strong></div>
+      </div>
+      <div id="answers-breakdown" class="breakdown"></div>
+      <button id="btn-again" class="btn primary">جولة جديدة 🔄</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
