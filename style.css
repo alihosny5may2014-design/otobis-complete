@@ -1,2 +1,135 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
 
-
+body {
+  margin: 0;
+  background: #0f172a;
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  padding: 20px;
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+h1, h2 {
+  text-align: center;
+  margin: 10px 0;
+}
+
+p {
+  text-align: center;
+  color: #94a3b8;
+}
+
+.score-badge {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-weight: bold;
+  color: #fbbf24;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e293b;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.letter-box span {
+  color: #38bdf8;
+  font-size: 1.6rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: #1e293b;
+  padding: 12px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card label {
+  font-size: 0.95rem;
+  color: #cbd5e1;
+}
+
+.card input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid #334155;
+  background: #0f172a;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.card input:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.btn {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+}
+
+.btn.primary { background: #2563eb; }
+.btn.success { background: #16a34a; }
+
+.result-summary {
+  display: flex;
+  justify-content: space-around;
+  background: #1e293b;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 1.2rem;
+}
+
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  background: #1e293b;
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
