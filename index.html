@@ -11,12 +11,12 @@ body{margin:0;background:#0f172a;color:#fff;display:flex;justify-content:center}
 .scr{display:none;flex-direction:column;gap:12px}
 .scr.on{display:flex}
 .row-btn{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.pill{padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-weight:bold;flex:1;text-align:center}
+.pill{padding:8px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#cbd5e1;font-weight:bold;flex:1;text-align:center;cursor:pointer}
 .pill.act{background:#0284c7;border-color:#38bdf8;color:#fff}
 .box{background:#1e293b;padding:14px;border-radius:12px;text-align:center;display:flex;flex-direction:column;gap:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 input{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;margin-top:4px;font-size:1rem}
-.btn{padding:14px;border:none;border-radius:10px;font-size:1rem;font-weight:bold;color:#fff;width:100%;background:#2563eb}
+.btn{padding:14px;border:none;border-radius:10px;font-size:1rem;font-weight:bold;color:#fff;width:100%;background:#2563eb;cursor:pointer}
 .btn.g{background:#16a34a}
 .btn.s{background:#334155}
 .item{background:#1e293b;padding:10px;border-radius:8px;display:flex;justify-content:space-between;font-size:.92rem}
@@ -116,7 +116,7 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;backgro
 
 <script>
 const URL_SB="YOUR_SUPABASE_URL",KEY_SB="YOUR_SUPABASE_ANON_KEY";
-let sb=null,lang="ar",online=false,host=false,ch=null,curL="أ",dur=60,tm=60,diff="easy",iv=null,botIv=null,tot=0,myA={},botIdx=0;
+let sb=null,lang="ar",online=false,host=false,ch=null,curL="أ",dur=60,tm=60,diff="easy",iv=null,botIv=null,tot=0,myA=new Array(),botIdx=0;
 
 const T={
   ar:{
@@ -125,7 +125,7 @@ const T={
     df:{easy:"سهل",med:"متوسط",hard:"صعب",ext:"مستحيل"},s:"ث",
     cr:"إنشاء غرفة جديدة",jn:"دخول الغرفة",bk:"رجوع",ll:"الحرف:",end:"أوتوبيس كومبليت! 🛑",
     yl:"أنت:",rl:"المنافس:",ag:"جولة جديدة 🔄",hm:"الرئيسية",botStop:"🤖 الكمبيوتر قال أوتوبيس كومبليت!",
-    c:["ولد","بنت","حيوان","نبات","جماد","بلد"]
+    c:new Array("ولد","بنت","حيوان","نبات","جماد","بلد")
   },
   en:{
     d:"ltr",t:"🚌 Otobis Complete",sc:"Total Score:",on:"👥 Play with Friend (Online)",so:"🤖 Play vs Computer",
@@ -133,40 +133,40 @@ const T={
     df:{easy:"Easy",med:"Medium",hard:"Hard",ext:"Extreme"},s:"s",
     cr:"Create New Room",jn:"Join Room",bk:"Back",ll:"Letter:",end:"Otobis Complete! 🛑",
     yl:"You:",rl:"Rival:",ag:"Play Again 🔄",hm:"Home",botStop:"🤖 Bot called Otobis Complete!",
-    c:["Boy","Girl","Animal","Plant","Object","Country"]
+    c:new Array("Boy","Girl","Animal","Plant","Object","Country")
   }
 };
 
 const DB={
   ar:{
-    "أ":["أحمد","أمل","أسد","أناناس","إبرة","ألمانيا"],
-    "ب":["باسم","بسمة","بطة","برتقال","باب","بلجيكا"],
-    "ت":["تامر","تهاني","تمساح","تفاح","تلفزيون","تونس"],
-    "ج":["جمال","جميلة","جمل","جوافة","جرس","الجزائر"],
-    "ح":["حسن","حنان","حصان","حمص","حقيبة","حلب"],
-    "ر":["رامي","رنا","رنّة","رمان","راديو","روسيا"],
-    "س":["سامي","سارة","سمكة","سبانخ","ساعة","سوريا"],
-    "ع":["عمر","علا","عصفور","عنب","عجلة","العراق"],
-    "ف":["فارس","فاطمة","فيل","فراولة","فانوس","فرنسا"],
-    "ك":["كريم","كارمن","كلب","كمثرى","كرسي","كندا"],
-    "م":["محمد","مريم","ماعز","موز","مفتاح","مصر"],
-    "ن":["ناصر","نور","نمر","نعناع","نظارة","النرويج"],
-    "ي":["يوسف","ياسمين","يمامة","يوسفي","يخت","اليمن"]
+    "أ":new Array("أحمد","أمل","أسد","أناناس","إبرة","ألمانيا"),
+    "ب":new Array("باسم","بسمة","بطة","برتقال","باب","بلجيكا"),
+    "ت":new Array("تامر","تهاني","تمساح","تفاح","تلفزيون","تونس"),
+    "ج":new Array("جمال","جميلة","جمل","جوافة","جرس","الجزائر"),
+    "ح":new Array("حسن","حنان","حصان","حمص","حقيبة","حلب"),
+    "ر":new Array("رامي","رنا","رنّة","رمان","راديو","روسيا"),
+    "س":new Array("سامي","سارة","سمكة","سبانخ","ساعة","سوريا"),
+    "ع":new Array("عمر","علا","عصفور","عنب","عجلة","العراق"),
+    "ف":new Array("فارس","فاطمة","فيل","فراولة","فانوس","فرنسا"),
+    "ك":new Array("كريم","كارمن","كلب","كمثرى","كرسي","كندا"),
+    "م":new Array("محمد","مريم","ماعز","موز","مفتاح","مصر"),
+    "ن":new Array("ناصر","نور","نمر","نعناع","نظارة","النرويج"),
+    "ي":new Array("يوسف","ياسمين","يمامة","يوسفي","يخت","اليمن")
   },
   en:{
-    "A":["Adam","Alice","Alligator","Apple","Anchor","Australia"],
-    "B":["Ben","Bella","Bear","Banana","Book","Brazil"],
-    "C":["Chris","Chloe","Cat","Carrot","Chair","Canada"],
-    "D":["David","Diana","Dog","Daisy","Desk","Denmark"],
-    "E":["Ethan","Emma","Elephant","Eggplant","Eraser","Egypt"],
-    "F":["Frank","Fiona","Fox","Fern","Fork","France"],
-    "G":["George","Grace","Giraffe","Grape","Guitar","Germany"],
-    "L":["Liam","Lucy","Lion","Lemon","Lamp","Lebanon"],
-    "M":["Mark","Mia","Monkey","Mango","Mirror","Mexico"],
-    "P":["Paul","Paula","Penguin","Peach","Pen","Portugal"],
-    "R":["Ryan","Rachel","Rabbit","Rose","Radio","Russia"],
-    "S":["Sam","Sophia","Shark","Strawberry","Spoon","Spain"],
-    "T":["Tom","Tina","Tiger","Tomato","Table","Turkey"]
+    "A":new Array("Adam","Alice","Alligator","Apple","Anchor","Australia"),
+    "B":new Array("Ben","Bella","Bear","Banana","Book","Brazil"),
+    "C":new Array("Chris","Chloe","Cat","Carrot","Chair","Canada"),
+    "D":new Array("David","Diana","Dog","Daisy","Desk","Denmark"),
+    "E":new Array("Ethan","Emma","Elephant","Eggplant","Eraser","Egypt"),
+    "F":new Array("Frank","Fiona","Fox","Fern","Fork","France"),
+    "G":new Array("George","Grace","Giraffe","Grape","Guitar","Germany"),
+    "L":new Array("Liam","Lucy","Lion","Lemon","Lamp","Lebanon"),
+    "M":new Array("Mark","Mia","Monkey","Mango","Mirror","Mexico"),
+    "P":new Array("Paul","Paula","Penguin","Peach","Pen","Portugal"),
+    "R":new Array("Ryan","Rachel","Rabbit","Rose","Radio","Russia"),
+    "S":new Array("Sam","Sophia","Shark","Strawberry","Spoon","Spain"),
+    "T":new Array("Tom","Tina","Tiger","Tomato","Table","Turkey")
   }
 };
 
@@ -181,13 +181,12 @@ function go(id){document.querySelectorAll(".scr").forEach(x=>x.classList.remove(
 
 function setDiff(d){
   diff=d;
-  ["easy","med","hard","ext"].forEach(k=>document.getElementById("d-"+k).classList.toggle("act",k===d));
+  new Array("easy","med","hard","ext").forEach(k=>document.getElementById("d-"+k).classList.toggle("act",k===d));
 }
 
 function setDur(sec){
   dur=sec;
-  const times=[30,60,90];
-  times.forEach(v=>{
+  new Array(30,60,90).forEach(v=>{
     document.getElementById("t-"+v).classList.toggle("act",v===sec);
     document.getElementById("ot-"+v).classList.toggle("act",v===sec);
   });
@@ -198,17 +197,16 @@ function setL(l){
   document.getElementById("la").classList.toggle("act",l==="ar");
   document.getElementById("le").classList.toggle("act",l==="en");
   document.getElementById("title").textContent=x.t;
-  document.getElementById("sc-lbl").textContent=x.sc;
-  document.getElementById("b-on").textContent=x.on;
-  document.getElementById("b-so").textContent=x.so;
-  document.getElementById("so-t").textContent=x.sot;
-  document.getElementById("df-lbl").textContent=x.dfl;
+document.getElementById("sc-lbl").textContent=x.sc;
+document.getElementById("b-on").textContent=x.on;
+document.getElementById("b-so").textContent=x.so;
+document.getElementById("so-t").textContent=x.sot;
+document.getElementById("df-lbl").textContent=x.dfl;
 document.getElementById("tm-lbl").textContent=x.tml;
 document.getElementById("tm-lbl2").textContent=x.tml;
 document.getElementById("b-go-so").textContent=x.gos;
-["easy","med","hard","ext"].forEach(k=>document.getElementById("d-"+k).textContent=x.df[k]);
-const times=[30,60,90];
-times.forEach(v=>{
+new Array("easy","med","hard","ext").forEach(k=>document.getElementById("d-"+k).textContent=x.df[k]);
+new Array(30,60,90).forEach(v=>{
 document.getElementById("t-"+v).textContent=v+" "+x.s;
 document.getElementById("ot-"+v).textContent=v+" "+x.s;
 });
@@ -225,7 +223,7 @@ document.getElementById("b-hm").textContent=x.hm;
 document.getElementById("inputs").innerHTML=x.c.map((n,i)=><div class="box" style="text-align:start;padding:10px"><label style="font-size:.9rem;color:#cbd5e1">${n}</label><input id="in${i}" autocomplete="off"></div>).join("");
 }
 setL("ar");
-function norm(s){return(s||"").trim().toLowerCase().replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")}
+function norm(s){return(s||"").trim().toLowerCase().replace(/أ|إ|آ/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")}
 function startSolo(){
 online=false;
 const k=Object.keys(DB[lang]);
@@ -257,7 +255,7 @@ document.getElementById("bot-prog").textContent="👥";
 }
 function stopGm(byBot){
 clearInterval(iv);clearInterval(botIv);
-myA=[];for(let i=0;i<6;i++)myA.push(document.getElementById("in"+i).value.trim());
+myA=new Array();for(let i=0;i<6;i++)myA.push(document.getElementById("in"+i).value.trim());
 if(!online){
 const full=DB[lang][curL];
 const botAns=full.map((w,i)=>i<botIdx?w:"");
@@ -302,13 +300,10 @@ document.getElementById("rm-code").textContent=code;document.getElementById("b-s
 if(ch)sb.removeChannel(ch);ch=sb.channel("r_"+code,{config:{broadcast:{self:false}}});
 ch.on("broadcast",{event:"hi"},()=>{if(host){document.getElementById("rm-st").textContent="✅ Connected!";document.getElementById("b-st").style.display="block"}})
 .on("broadcast",{event:"go"},({payload})=>{setL(payload.l);setDur(payload.d);begin(payload.L,payload.d)})
-.on("broadcast",{event:"stop"},({payload})=>{myA=[];for(let i=0;i<6;i++)myA.push(document.getElementById("in"+i).value.trim());ch.send({type:"broadcast",event:"ans",payload:{a:myA}});showRes(payload.a,false)})
+.on("broadcast",{event:"stop"},({payload})=>{myA=new Array();for(let i=0;i<6;i++)myA.push(document.getElementById("in"+i).value.trim());ch.send({type:"broadcast",event:"ans",payload:{a:myA}});showRes(payload.a,false)})
 .on("broadcast",{event:"ans"},({payload})=>showRes(payload.a,false))
 .subscribe(st=>{if(st==="SUBSCRIBED"&&!host)ch.send({type:"broadcast",event:"hi",payload:{}})});
 }
 function hostGo(){const k=Object.keys(DB[lang]),L=k[Math.floor(Math.random()*k.length)];ch.send({type:"broadcast",event:"go",payload:{L,l:lang,d:dur}});begin(L,dur)}
 function leave(){clearInterval(iv);clearInterval(botIv);if(ch&&sb)sb.removeChannel(ch);online=false;go("s-menu")}
-<script>
-<body>
-<html>
-</FollowUp>
+
