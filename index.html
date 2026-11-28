@@ -306,6 +306,3 @@ ch.on("broadcast",{event:"hi"},()=>{if(host){document.getElementById("rm-st").te
 }
 function hostGo(){const k=Object.keys(DB[lang]),L=k[Math.floor(Math.random()*k.length)];ch.send({type:"broadcast",event:"go",payload:{L,l:lang,d:dur}});begin(L,dur)}
 function leave(){clearInterval(iv);clearInterval(botIv);if(ch&&sb)sb.removeChannel(ch);online=false;go("s-menu")}
-<script>
-<body>
-<html>
