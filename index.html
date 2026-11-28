@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Otobis Complete - أوتوبيس كومبليت</title>
-  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; min-height: 100vh; }
@@ -24,7 +23,7 @@
     .card label { font-size: 0.9rem; color: #cbd5e1; }
     input { width: 100%; padding: 10px; border-radius: 8px; border: 2px solid #334155; background: #0f172a; color: #fff; font-size: 1rem; }
     input:focus { outline: none; border-color: #38bdf8; }
-    .btn { padding: 14px; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; color: #fff; width: 100%; }
+    .btn { padding: 14px; border: none; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; color: #fff; width: 100%; touch-action: manipulation; }
     .btn.primary { background: #2563eb; }
     .btn.success { background: #16a34a; }
     .btn.secondary { background: #334155; }
@@ -37,48 +36,44 @@
 </head>
 <body>
   <div class="app">
-    <!-- Main Menu -->
     <section id="screen-menu" class="screen active">
       <div class="lang-toggle">
-        <button type="button" id="btn-lang-ar" onclick="setLanguage('ar')" class="lang-btn selected">العربية 🇪🇬</button>
-        <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="lang-btn">English 🇬🇧</button>
+        <button type="button" id="btn-lang-ar" class="lang-btn selected">العربية 🇪🇬</button>
+        <button type="button" id="btn-lang-en" class="lang-btn">English 🇬🇧</button>
       </div>
 
       <h1 id="t-title">🚌 أوتوبيس كومبليت</h1>
       <p id="t-subtitle">العب ضد الكمبيوتر أو مع صاحبك أونلاين!</p>
       <div class="score-badge"><span id="t-score-label">نقاطك الكلية:</span> <span id="total-score">0</span> ★</div>
-      <button type="button" id="t-btn-online" onclick="openOnlineLobby()" class="btn primary">👥 العب مع صديق (أونلاين)</button>
-      <button type="button" id="t-btn-solo" onclick="startSoloRound()" class="btn secondary">🤖 العب ضد الكمبيوتر</button>
+      <button type="button" id="t-btn-online" class="btn primary">👥 العب مع صديق (أونلاين)</button>
+      <button type="button" id="t-btn-solo" class="btn secondary">🤖 العب ضد الكمبيوتر</button>
     </section>
 
-    <!-- Online Lobby -->
     <section id="screen-lobby" class="screen">
       <h2 id="t-lobby-title">👥 اللعب مع صديق</h2>
       <div class="box">
         <h3 id="t-create-title">إنشاء غرفة جديدة</h3>
-        <button type="button" id="t-btn-create" onclick="createRoom()" class="btn primary">إنشاء غرفة</button>
+        <button type="button" id="t-btn-create" class="btn primary">إنشاء غرفة</button>
       </div>
       <div class="box">
         <h3 id="t-join-title">الانضمام بكود الغرفة</h3>
         <input type="text" id="join-code-input" placeholder="ABCD" maxlength="4" style="text-align:center; text-transform:uppercase;" />
-        <button type="button" id="t-btn-join" onclick="joinRoom()" class="btn success">دخول الغرفة</button>
+        <button type="button" id="t-btn-join" class="btn success">دخول الغرفة</button>
       </div>
-      <button type="button" id="t-btn-back" onclick="showScreen('screen-menu')" class="btn secondary">← رجوع</button>
+      <button type="button" id="t-btn-back" class="btn secondary">← رجوع</button>
     </section>
 
-    <!-- Waiting Room -->
     <section id="screen-room" class="screen">
       <h2 id="t-room-title">غرفة اللعب</h2>
       <div class="box">
         <p id="t-share-code">ابعت الكود ده لصاحبك:</p>
         <div id="display-room-code" class="room-code">----</div>
         <p id="room-status" style="color:#fbbf24;">⏳ في انتظار دخول صديقك...</p>
-        <button type="button" id="btn-start-online" onclick="hostStartMatch()" class="btn success" style="display:none;">ابدأ المباراة الآن! ⚽</button>
+        <button type="button" id="btn-start-online" class="btn success" style="display:none;">ابدأ المباراة الآن! 🚀</button>
       </div>
-      <button type="button" id="t-btn-leave" onclick="leaveRoom()" class="btn secondary">خروج</button>
+      <button type="button" id="t-btn-leave" class="btn secondary">خروج</button>
     </section>
 
-    <!-- Game Screen -->
     <section id="screen-game" class="screen">
       <div class="top-bar">
         <div class="letter-box"><span id="t-letter-label">الحرف:</span> <span id="current-letter">أ</span></div>
@@ -94,10 +89,9 @@
         <div class="card"><label id="lbl-country">🌍 بلد</label><input type="text" id="in-country" autocomplete="off" /></div>
       </div>
 
-      <button type="button" id="t-btn-stop" onclick="triggerStopRound()" class="btn success">أوتوبيس كومبليت! 🛑</button>
+      <button type="button" id="t-btn-stop" class="btn success">أوتوبيس كومبليت! 🛑</button>
     </section>
 
-    <!-- Result Screen -->
     <section id="screen-result" class="screen">
       <h2 id="t-res-title">نتيجة الجولة 🏆</h2>
       <div class="result-summary">
@@ -105,8 +99,8 @@
         <div><span id="t-rival">المنافس:</span> <strong id="round-rival">0</strong></div>
       </div>
       <div id="answers-breakdown" class="breakdown"></div>
-      <button type="button" id="btn-play-again" onclick="handlePlayAgain()" class="btn primary">جولة جديدة 🔄</button>
-      <button type="button" id="t-btn-home" onclick="leaveRoom()" class="btn secondary">القائمة الرئيسية</button>
+      <button type="button" id="btn-play-again" class="btn primary">جولة جديدة 🔄</button>
+      <button type="button" id="t-btn-home" class="btn secondary">القائمة الرئيسية</button>
     </section>
   </div>
 
@@ -114,7 +108,17 @@
     // ⚠️ ضع بيانات مشروعك من Supabase هنا
     const SUPABASE_URL = "YOUR_SUPABASE_URL";
     const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    let sb = null;
+
+    // تحميل Supabase في الخلفية بدون تعطيل الأزرار
+    const sbScript = document.createElement("script");
+    sbScript.src = "https://jsdelivr.net";
+    sbScript.onload = () => {
+      if (window.supabase && !SUPABASE_URL.includes("YOUR_SUPABASE")) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    };
+    document.head.appendChild(sbScript);
 
     const UI_TEXT = {
       ar: {
@@ -177,12 +181,12 @@
         letterLabel: "Letter:",
         sec: "s",
         btnStop: "Otobis Complete! 🛑",
+        resTitle: "Round Result 🏆",
+        you: "You:",
+        rival: "Rival:",
+        btnPlayAgain: "Play Again 🔄",
+        btnHome: "Main Menu",
 Use code with caution.
-resTitle: "Round Result 🏆",
-you: "You:",
-rival: "Rival:",
-btnPlayAgain: "Play Again 🔄",
-btnHome: "Main Menu",
 waitAnswers: "⏳ Waiting for rival's answers...",
 alertSupabase: "Please add your Supabase URL and Key in the code first!",
 alertCode: "Enter a 4-letter room code",
@@ -299,16 +303,14 @@ function showScreen(id) {
 document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 }
-// --- SOLO MODE ---
 function startSoloRound() {
 isOnline = false;
 const letters = Object.keys(BOT_DB[lang]);
 const letter = letters[Math.floor(Math.random() * letters.length)];
 beginGameplay(letter);
 }
-// --- ONLINE MULTIPLAYER ---
 function openOnlineLobby() {
-if (!sb || SUPABASE_URL.includes("YOUR_SUPABASE")) {
+if (!sb) {
 alert(UI_TEXT[lang].alertSupabase);
 return;
 }
@@ -387,7 +389,6 @@ roomChannel = null;
 isOnline = false;
 showScreen("screen-menu");
 }
-// --- GAMEPLAY ---
 function beginGameplay(letter) {
 currentLetter = letter;
 rivalAnswers = null;
@@ -464,5 +465,17 @@ function handlePlayAgain() {
 if (!isOnline) startSoloRound();
 else if (isHost) hostStartMatch();
 }
-
+// ربط كل الأزرار برمجياً لضمان عملها في جميع المتصفحات
+document.getElementById("btn-lang-ar").addEventListener("click", () => setLanguage("ar"));
+document.getElementById("btn-lang-en").addEventListener("click", () => setLanguage("en"));
+document.getElementById("t-btn-online").addEventListener("click", openOnlineLobby);
+document.getElementById("t-btn-solo").addEventListener("click", startSoloRound);
+document.getElementById("t-btn-create").addEventListener("click", createRoom);
+document.getElementById("t-btn-join").addEventListener("click", joinRoom);
+document.getElementById("t-btn-back").addEventListener("click", () => showScreen("screen-menu"));
+document.getElementById("btn-start-online").addEventListener("click", hostStartMatch);
+document.getElementById("t-btn-leave").addEventListener("click", leaveRoom);
+document.getElementById("t-btn-stop").addEventListener("click", triggerStopRound);
+document.getElementById("btn-play-again").addEventListener("click", handlePlayAgain);
+document.getElementById("t-btn-home").addEventListener("click", leaveRoom);
 
