@@ -36,7 +36,7 @@ input{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;backgro
     <button type="button" class="btn s" id="b-so" onclick="go('s-solo')">🤖 العب ضد الكمبيوتر</button>
   </div>
 
-  <!-- Solo Settings (Difficulty & Timer) -->
+  <!-- Solo Settings -->
   <div id="s-solo" class="scr">
     <h3 id="so-t" style="text-align:center;margin:4px 0">🤖 إعدادات اللعب الفردي</h3>
     <div class="box">
@@ -186,7 +186,8 @@ function setDiff(d){
 
 function setDur(sec){
   dur=sec;
-  [30,60,90].forEach(v=>{
+  const times=[30,60,90];
+  times.forEach(v=>{
     document.getElementById("t-"+v).classList.toggle("act",v===sec);
     document.getElementById("ot-"+v).classList.toggle("act",v===sec);
   });
@@ -201,12 +202,13 @@ function setL(l){
   document.getElementById("b-on").textContent=x.on;
   document.getElementById("b-so").textContent=x.so;
   document.getElementById("so-t").textContent=x.sot;
-document.getElementById("df-lbl").textContent=x.dfl;
+  document.getElementById("df-lbl").textContent=x.dfl;
 document.getElementById("tm-lbl").textContent=x.tml;
 document.getElementById("tm-lbl2").textContent=x.tml;
 document.getElementById("b-go-so").textContent=x.gos;
 ["easy","med","hard","ext"].forEach(k=>document.getElementById("d-"+k).textContent=x.df[k]);
-[30,60,90].forEach(v=>{
+const times=[30,60,90];
+times.forEach(v=>{
 document.getElementById("t-"+v).textContent=v+" "+x.s;
 document.getElementById("ot-"+v).textContent=v+" "+x.s;
 });
@@ -306,3 +308,4 @@ ch.on("broadcast",{event:"hi"},()=>{if(host){document.getElementById("rm-st").te
 }
 function hostGo(){const k=Object.keys(DB[lang]),L=k[Math.floor(Math.random()*k.length)];ch.send({type:"broadcast",event:"go",payload:{L,l:lang,d:dur}});begin(L,dur)}
 function leave(){clearInterval(iv);clearInterval(botIv);if(ch&&sb)sb.removeChannel(ch);online=false;go("s-menu")}
+
