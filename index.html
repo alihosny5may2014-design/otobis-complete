@@ -34,25 +34,11 @@
     <div class="row-btn">
       <button type="button" class="pill act" id="la">العربية 🇪🇬</button>
       <button type="button" class="pill" id="le">English 🇬🇧</button>
-      <button type="button" class="pill" id="b-cfg" style="flex:0.4">⚙️</button>
     </div>
     <h2 id="title" style="text-align:center;margin:6px 0">🚌 أوتوبيس كومبليت</h2>
     <div class="box"><span id="sc-lbl">النقاط الكلية:</span> <b id="sc" style="color:#fbbf24;font-size:1.25rem">0</b> ★</div>
     <button type="button" class="btn" id="b-on">👥 العب مع صديق (أونلاين)</button>
     <button type="button" class="btn s" id="b-so">🤖 العب ضد الكمبيوتر</button>
-  </div>
-
-  <!-- Supabase Settings Screen -->
-  <div id="s-cfg" class="scr">
-    <h3 style="text-align:center;margin:4px 0">⚙️ إعدادات Supabase للأونلاين</h3>
-    <div class="box" style="text-align:start">
-      <label style="font-size:.85rem;color:#94a3b8">Project URL (https://tejqpaurbexqxofinlye.supabase.co)</label>
-      <input id="cfg-url" dir="ltr" placeholder="https://supabase.com">
-      <label style="font-size:.85rem;color:#94a3b8">Publishable / Anon Key</label>
-      <input id="cfg-key" dir="ltr" placeholder="sb_publishable_axkUm8RFhvmDYxTnBfaxxQ_bqTOM2cj">
-      <button type="button" class="btn g" id="b-save-cfg" style="margin-top:8px">حفظ الإعدادات ✅</button>
-    </div>
-    <button type="button" class="btn s" id="b-bk0">رجوع</button>
   </div>
 
   <!-- Solo Settings -->
@@ -134,6 +120,9 @@
 </div>
 
 <script>
+const URL_SB = "https://tejqpaurbexqxofinlye.supabase.co";
+const KEY_SB = "sb_publishable_axkUm8RFhvmDYxTnBfaxxQ_bqTOM2cj";
+
 let sb = null, lang = "ar", online = false, host = false, ch = null;
 let curL = "أ", dur = 60, tm = 60, diff = "easy", iv = null, botIv = null;
 let tot = 0, myA = new Array(), botIdx = 0;
@@ -188,291 +177,20 @@ const DB = {
     "F": new Array("Frank", "Fiona", "Fox", "Fern", "Fork", "France"),
     "G": new Array("George", "Grace", "Giraffe", "Grape", "Guitar", "Germany"),
     "L": new Array("Liam", "Lucy", "Lion", "Lemon", "Lamp", "Lebanon"),
-"M": new Array("Mark", "Mia", "Monkey", "Mango", "Mirror", "Mexico"),
-"P": new Array("Paul", "Paula", "Penguin", "Peach", "Pen", "Portugal"),
-"R": new Array("Ryan", "Rachel", "Rabbit", "Rose", "Radio", "Russia"),
-"S": new Array("Sam", "Sophia", "Shark", "Strawberry", "Spoon", "Spain"),
-"T": new Array("Tom", "Tina", "Tiger", "Tomato", "Table", "Turkey")
-}
+    "M": new Array("Mark", "Mia", "Monkey", "Mango", "Mirror", "Mexico"),
+    "P": new Array("Paul", "Paula", "Penguin", "Peach", "Pen", "Portugal"),
+    "R": new Array("Ryan", "Rachel", "Rabbit", "Rose", "Radio", "Russia"),
+    "S": new Array("Sam", "Sophia", "Shark", "Strawberry", "Spoon", "Spain"),
+    "T": new Array("Tom", "Tina", "Tiger", "Tomato", "Table", "Turkey")
+  }
 };
+
 const BOT_CFG = {
-easy: { step: 11000, max: 4 },
-med:  { step: 7500,  max: 5 },
-hard: { step: 5500,  max: 6 },
-ext:  { step: 2800,  max: 6 }
+  easy: { step: 11000, max: 4 },
+  med:  { step: 7500,  max: 5 },
+  hard: { step: 5500,  max: 6 },
+  ext:  { step: 2800,  max: 6 }
 };
+
 function go(id) {
-document.getElementById("err-box").style.display = "none";
-document.querySelectorAll(".scr").forEach(x => x.classList.remove("on"));
-document.getElementById(id).classList.add("on");
-}
-function setDiff(d) {
-diff = d;
-new Array("easy", "med", "hard", "ext").forEach(k => {
-document.getElementById("d-" + k).classList.toggle("act", k === d);
-});
-}
-function setDur(sec) {
-dur = sec;
-new Array(30, 60, 90).forEach(v => {
-document.getElementById("t-" + v).classList.toggle("act", v === sec);
-document.getElementById("ot-" + v).classList.toggle("act", v === sec);
-});
-}
-function setL(l) {
-lang = l;
-const x = T[l];
-document.documentElement.dir = x.d;
-document.getElementById("la").classList.toggle("act", l === "ar");
-document.getElementById("le").classList.toggle("act", l === "en");
-document.getElementById("title").textContent = x.t;
-document.getElementById("sc-lbl").textContent = x.sc;
-document.getElementById("b-on").textContent = x.on;
-document.getElementById("b-so").textContent = x.so;
-document.getElementById("so-t").textContent = x.sot;
-document.getElementById("df-lbl").textContent = x.dfl;
-document.getElementById("tm-lbl").textContent = x.tml;
-document.getElementById("tm-lbl2").textContent = x.tml;
-document.getElementById("b-go-so").textContent = x.gos;
-new Array("easy", "med", "hard", "ext").forEach(k => document.getElementById("d-" + k).textContent = x.df[k]);
-new Array(30, 60, 90).forEach(v => {
-document.getElementById("t-" + v).textContent = v + " " + x.s;
-document.getElementById("ot-" + v).textContent = v + " " + x.s;
-});
-document.getElementById("b-cr").textContent = x.cr;
-document.getElementById("b-jn").textContent = x.jn;
-document.getElementById("b-bk0").textContent = x.bk;
-document.getElementById("b-bk1").textContent = x.bk;
-document.getElementById("b-bk2").textContent = x.bk;
-document.getElementById("let-l").textContent = x.ll;
-document.getElementById("b-end").textContent = x.end;
-document.getElementById("y-l").textContent = x.yl;
-document.getElementById("r-l").textContent = x.rl;
-document.getElementById("b-ag").textContent = x.ag;
-document.getElementById("b-hm").textContent = x.hm;
-document.getElementById("inputs").innerHTML = x.c.map((n, i) =>
-<div class="box" style="text-align:start;padding:10px"><label style="font-size:.9rem;color:#cbd5e1">${n}</label><input id="in${i}" autocomplete="off"></div>
-).join("");
-}
-function norm(s) {
-return (s || "").trim().toLowerCase().replace(/أ|إ|آ/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
-}
-function startSolo() {
-online = false;
-const k = Object.keys(DB[lang]);
-begin(k[Math.floor(Math.random() * k.length)], dur);
-}
-function begin(L, roundSec) {
-curL = L;
-tm = roundSec || dur;
-botIdx = 0;
-document.getElementById("let").textContent = L;
-document.getElementById("tm").textContent = tm;
-document.getElementById("res-banner").textContent = "";
-for (let i = 0; i < 6; i++) document.getElementById("in" + i).value = "";
-go("s-gm");
-clearInterval(iv);
-clearInterval(botIv);
-iv = setInterval(() => {
-tm--;
-document.getElementById("tm").textContent = tm;
-if (tm <= 0) stopGm(false);
-}, 1000);
-if (!online) {
-const cfg = BOT_CFG[diff];
-document.getElementById("bot-prog").textContent = "🤖 0/6";
-botIv = setInterval(() => {
-botIdx++;
-document.getElementById("bot-prog").textContent = 🤖 ${botIdx}/6;
-if (botIdx >= cfg.max) {
-clearInterval(botIv);
-if (cfg.max === 6) setTimeout(() => stopGm(true), 600);
-}
-}, cfg.step);
-} else {
-document.getElementById("bot-prog").textContent = "👥";
-}
-}
-function stopGm(byBot) {
-clearInterval(iv);
-clearInterval(botIv);
-myA = new Array();
-for (let i = 0; i < 6; i++) myA.push(document.getElementById("in" + i).value.trim());
-if (!online) {
-const full = DB[lang][curL];
-const botAns = full.map((w, i) => i < botIdx ? w : "");
-if (byBot) document.getElementById("res-banner").textContent = T[lang].botStop;
-showRes(botAns, byBot);
-} else {
-ch.send({ type: "broadcast", event: "stop", payload: { a: myA } });
-document.getElementById("list").innerHTML = "⏳...";
-go("s-res");
-}
-}
-function showRes(opp, byBot) {
-clearInterval(iv);
-clearInterval(botIv);
-let yp = 0, rp = 0, allOk = true;
-const nl = norm(curL);
-document.getElementById("list").innerHTML = T[lang].c.map((cat, i) => {
-const a = myA[i] || "", b = opp[i] || "";
-const na = norm(a), nb = norm(b);
-const va = na.length > 1 && na.startsWith(nl);
-const vb = nb.length > 1 && nb.startsWith(nl);
-if (!va) allOk = false;
-let p1 = 0, p2 = 0;
-if (va && vb && na === nb) { p1 = 5; p2 = 5; }
-else { if (va) p1 = 10; if (vb) p2 = 10; }
-yp += p1;
-rp += p2;
-return <div class="item"><span><b>${cat}:</b> ${a || "❌"} (+${p1})</span><span>${b || "❌"} (+${p2})</span></div>;
-}).join("");
-if (!byBot && allOk && tm > 0) yp += 20;
-if (byBot && botIdx === 6) rp += 20;
-tot += yp;
-document.getElementById("sc").textContent = tot;
-document.getElementById("y-p").textContent = yp;
-document.getElementById("r-p").textContent = rp;
-document.getElementById("b-ag").style.display = (online && !host) ? "none" : "block";
-go("s-res");
-}
-function again() {
-if (!online) startSolo();
-else if (host) hostGo();
-}
-function openSettings() {
-try {
-document.getElementById("cfg-url").value = localStorage.getItem("sb_url") || "";
-document.getElementById("cfg-key").value = localStorage.getItem("sb_key") || "";
-} catch (e) {}
-go("s-cfg");
-}
-function saveSettings() {
-const u = document.getElementById("cfg-url").value.trim();
-const k = document.getElementById("cfg-key").value.trim();
-if (!u.startsWith("https://") || k.length < 20) {
-showMsg("⚠️ تأكد من إدخال الرابط الصحيح (https://...) والمفتاح الكامل");
-return;
-}
-try {
-localStorage.setItem("sb_url", u);
-localStorage.setItem("sb_key", k);
-} catch (e) {}
-sb = null;
-go("s-lob");
-}
-function getClient() {
-if (sb) return sb;
-let u = "", k = "";
-try {
-u = (localStorage.getItem("sb_url") || "").trim();
-k = (localStorage.getItem("sb_key") || "").trim();
-} catch (e) {}
-if (!u.startsWith("https://") || k.length < 20) {
-openSettings();
-showMsg("⚠️ أدخل رابط ومفتاح Supabase هنا أولاً واضغط حفظ");
-return null;
-}
-if (!window.supabase || !window.supabase.createClient) {
-showMsg("⚠️ تعذر تحميل مكتبة Supabase — تأكد من الإنترنت أو افتح الملف في Chrome");
-return null;
-}
-try {
-sb = window.supabase.createClient(u, k);
-return sb;
-} catch (err) {
-showMsg("⚠️ خطأ في المفتاح: " + err.message);
-return null;
-}
-}
-function mkRoom() {
-const client = getClient();
-if (!client) return;
-online = true;
-host = true;
-conn(Math.random().toString(36).substring(2, 6).toUpperCase());
-}
-function jnRoom() {
-const client = getClient();
-if (!client) return;
-const c = document.getElementById("code-in").value.trim().toUpperCase();
-if (c.length < 4) {
-showMsg("⚠️ اكتب كود الغرفة المكون من 4 حروف");
-return;
-}
-online = true;
-host = false;
-conn(c);
-}
-function conn(code) {
-document.getElementById("rm-code").textContent = code;
-document.getElementById("b-st").style.display = "none";
-go("s-rm");
-if (ch) sb.removeChannel(ch);
-ch = sb.channel("r_" + code, { config: { broadcast: { self: false } } });
-ch.on("broadcast", { event: "hi" }, () => {
-if (host) {
-document.getElementById("rm-st").textContent = "✅ صديقك دخل الغرفة!";
-document.getElementById("b-st").style.display = "block";
-}
-})
-.on("broadcast", { event: "go" }, ({ payload }) => {
-setL(payload.l);
-setDur(payload.d);
-begin(payload.L, payload.d);
-})
-.on("broadcast", { event: "stop" }, ({ payload }) => {
-myA = new Array();
-for (let i = 0; i < 6; i++) myA.push(document.getElementById("in" + i).value.trim());
-ch.send({ type: "broadcast", event: "ans", payload: { a: myA } });
-showRes(payload.a, false);
-})
-.on("broadcast", { event: "ans" }, ({ payload }) => showRes(payload.a, false))
-.subscribe(st => {
-if (st === "SUBSCRIBED" && !host) ch.send({ type: "broadcast", event: "hi", payload: {} });
-});
-}
-function hostGo() {
-const k = Object.keys(DB[lang]);
-const L = k[Math.floor(Math.random() * k.length)];
-ch.send({ type: "broadcast", event: "go", payload: { L, l: lang, d: dur } });
-begin(L, dur);
-}
-function leave() {
-clearInterval(iv);
-clearInterval(botIv);
-if (ch && sb) sb.removeChannel(ch);
-online = false;
-go("s-menu");
-}
-document.getElementById("la").addEventListener("click", () => setL("ar"));
-document.getElementById("le").addEventListener("click", () => setL("en"));
-document.getElementById("b-cfg").addEventListener("click", openSettings);
-document.getElementById("b-save-cfg").addEventListener("click", saveSettings);
-document.getElementById("b-bk0").addEventListener("click", () => go("s-menu"));
-document.getElementById("b-on").addEventListener("click", () => go("s-lob"));
-document.getElementById("b-so").addEventListener("click", () => go("s-solo"));
-document.getElementById("d-easy").addEventListener("click", () => setDiff("easy"));
-document.getElementById("d-med").addEventListener("click", () => setDiff("med"));
-document.getElementById("d-hard").addEventListener("click", () => setDiff("hard"));
-document.getElementById("d-ext").addEventListener("click", () => setDiff("ext"));
-document.getElementById("t-30").addEventListener("click", () => setDur(30));
-document.getElementById("t-60").addEventListener("click", () => setDur(60));
-document.getElementById("t-90").addEventListener("click", () => setDur(90));
-document.getElementById("ot-30").addEventListener("click", () => setDur(30));
-document.getElementById("ot-60").addEventListener("click", () => setDur(60));
-document.getElementById("ot-90").addEventListener("click", () => setDur(90));
-document.getElementById("b-go-so").addEventListener("click", startSolo);
-document.getElementById("b-bk1").addEventListener("click", () => go("s-menu"));
-document.getElementById("b-bk2").addEventListener("click", () => go("s-menu"));
-document.getElementById("b-cr").addEventListener("click", mkRoom);
-document.getElementById("b-jn").addEventListener("click", jnRoom);
-document.getElementById("b-st").addEventListener("click", hostGo);
-document.getElementById("b-lv").addEventListener("click", leave);
-document.getElementById("b-end").addEventListener("click", () => stopGm(false));
-document.getElementById("b-ag").addEventListener("click", again);
-document.getElementById("b-hm").addEventListener("click", leave);
-setL("ar");
-<script>
-<body>
-<html>
+  document.getElementById("err-box").style.display = "none";
