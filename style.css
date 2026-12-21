@@ -21,7 +21,7 @@ body {
 .screen {
   display: none;
   flex-direction: column;
-  gap: 16px;
+  gap: 160px;
 }
 
 .screen.active {
